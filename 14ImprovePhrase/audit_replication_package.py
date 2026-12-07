@@ -5,8 +5,8 @@ Checks:
   1. Recursively scans 09PublicRepo/ for any legacy thesis directories/files
      (03Thesis, 03Thesis_draft, 04Thesis_final, *thesis*), secrets (.env, .env.json),
      or unexplained top-level artifacts.
-  2. Inspects 09PublicRepo/README.md and the Data Availability Statement in
-     13Submission_v1/LLM_Prompt_Framing_R00_updated.tex for consistency.
+  2. Inspects 09PublicRepo/README.md and, where the LaTeX source is available
+     (13Submission_v1/ in the authors' workspace), the Data Availability Statement.
 
 Writes:
   - 14ImprovePhrase/analysis/replication_package_audit.md
@@ -15,6 +15,7 @@ Writes:
 from __future__ import annotations
 
 import re
+import subprocess
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -35,9 +36,19 @@ def main() -> None:
         print("09PublicRepo does not exist.")
         return
 
-    all_paths = [p for p in PUB_DIR.rglob("*") if ".git" not in p.parts]
-    dirs = [p for p in all_paths if p.is_dir()]
-    files = [p for p in all_paths if p.is_file()]
+    try:
+        # Count what the repository publishes, not ignored local files.
+        tracked = subprocess.run(
+            ["git", "-C", str(PUB_DIR), "ls-files"], capture_output=True, text=True, check=True
+        ).stdout.splitlines()
+        files = [PUB_DIR / f for f in tracked]
+        dirs = sorted({d for f in files for d in f.relative_to(PUB_DIR).parents if d != Path(".")})
+        dirs = [PUB_DIR / d for d in dirs]
+        all_paths = files + dirs
+    except (OSError, subprocess.CalledProcessError):
+        all_paths = [p for p in PUB_DIR.rglob("*") if ".git" not in p.parts]
+        dirs = [p for p in all_paths if p.is_dir()]
+        files = [p for p in all_paths if p.is_file()]
 
     thesis_hits = [
         str(p.relative_to(PUB_DIR))
@@ -70,9 +81,9 @@ def main() -> None:
     md = [
         "# Replication Package Recursive Audit (`R2M5`)",
         "",
-        f"- **Audited directory:** `{PUB_DIR}`",
-        f"- **Total non-`.git` directories:** {len(dirs)}",
-        f"- **Total non-`.git` files:** {len(files)}",
+        f"- **Audited directory:** `{PUB_DIR.name}/`",
+        f"- **Directories (tracked):** {len(dirs)}",
+        f"- **Files (tracked):** {len(files)}",
         f"- **Top-level entries:** {', '.join(f'`{x}`' for x in top_level)}",
         "",
         "## 1. Legacy Thesis Directory / File Check",
@@ -89,11 +100,13 @@ def main() -> None:
         "",
         *(["- " + m for m in readme_thesis_mentions] if readme_thesis_mentions else ["- None."]),
         "",
-        "## 4. Data Availability Statement Excerpt (`13Submission_v1/LLM_Prompt_Framing_R00_updated.tex`)",
+        "## 4. Data Availability Statement Excerpt",
         "",
-        "```latex",
-        das_excerpt or "(Not found)",
-        "```",
+        *(
+            [f"Source: `{MANUSCRIPT_TEX.relative_to(REPO_ROOT.parent)}`", "", "```latex", das_excerpt or "(Not found)", "```"]
+            if MANUSCRIPT_TEX.exists()
+            else ["The public repository ships the manuscript as `10Paperv3/LLM_Prompt_Framing_R1.pdf`; no LaTeX source to scan."]
+        ),
         "",
     ]
     OUT_MD.write_text("\n".join(md), encoding="utf-8")
