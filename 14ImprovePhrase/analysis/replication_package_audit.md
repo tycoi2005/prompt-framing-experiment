@@ -1,9 +1,9 @@
 # Replication Package Recursive Audit (`R2M5`)
 
 - **Audited directory:** `/Users/macos/LearningSpace/ue-courses/Thesis/09PublicRepo`
-- **Total non-`.git` directories:** 60
-- **Total non-`.git` files:** 1364
-- **Top-level entries:** `.gitignore`, `01PilotPhrase/`, `02ScalingPhrase/`, `10Paperv3/`, `14ImprovePhrase/`, `README.md`
+- **Total non-`.git` directories:** 62
+- **Total non-`.git` files:** 1389
+- **Top-level entries:** `.gitignore`, `01PilotPhrase/`, `02ScalingPhrase/`, `10Paperv3/`, `14ImprovePhrase/`, `README.md`, `requirements.txt`
 
 ## 1. Legacy Thesis Directory / File Check
 
@@ -17,7 +17,7 @@
 
 ## 3. Mentions of `thesis` in `09PublicRepo/README.md`
 
-- None.
+- L27: Earlier commits of this repository also contained the authors' thesis manuscript (`12Thesisv4/`). It is not part of the replication package and was removed in commit `4cb8e70`.
 
 ## 4. Data Availability Statement Excerpt (`13Submission_v1/LLM_Prompt_Framing_R00_updated.tex`)
 

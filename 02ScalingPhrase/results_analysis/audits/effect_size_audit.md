@@ -40,34 +40,34 @@ variation there, versus
 - 8 of 20 contrasts have 95% AME intervals excluding
   zero (equivalently, OR intervals excluding 1.0); 12 of
   20 include zero.
-- Supported |AMEs| span 1.0–5.2 pp.
-- 4 supported contrasts have |AME| ≤ 2.2 pp.
-- Largest positive AME: +5.22 pp (API Python, XML wrapper).
-- Largest negative AME: -4.08 pp (Local math, JSON wrapper).
+- Supported |AMEs| span 1.0–5.3 pp.
+- 3 supported contrasts have |AME| ≤ 2.2 pp.
+- Largest positive AME: +5.29 pp (API Python, XML wrapper).
+- Largest negative AME: -4.15 pp (Local math, JSON wrapper).
 - Largest interval-compatible-with-zero AME: -2.30 pp (API math, XML wrapper, p = 0.069).
 
 | Stratum | Contrast | AME (95% CI) | OR (95% CI) | p |
 |---|---|---|---|---|
-| API Python | Aggressive tone | +0.64 pp [-2.37, +3.55] | 1.05 [0.83, 1.34] | 0.686 |
-| API Python | Polite tone | +0.62 pp [-2.25, +3.45] | 1.05 [0.83, 1.34] | 0.686 |
-| API Python | Role framing | -1.07 pp [-3.43, +1.25] | 0.92 [0.76, 1.11] | 0.381 |
-| API Python | JSON wrapper | +3.40 pp [+0.44, +6.33] | 1.32 [1.04, 1.68] | 0.022 |
-| API Python | XML wrapper | +5.22 pp [+2.29, +8.18] | 1.55 [1.21, 1.97] | 5.02e-04 |
+| API Python | Aggressive tone | +0.57 pp [-2.33, +3.51] | 1.05 [0.83, 1.34] | 0.686 |
+| API Python | Polite tone | +0.57 pp [-2.40, +3.40] | 1.05 [0.83, 1.34] | 0.686 |
+| API Python | Role framing | -1.07 pp [-3.42, +1.25] | 0.92 [0.76, 1.11] | 0.381 |
+| API Python | JSON wrapper | +3.47 pp [+0.45, +6.48] | 1.32 [1.04, 1.68] | 0.022 |
+| API Python | XML wrapper | +5.29 pp [+2.31, +8.28] | 1.55 [1.21, 1.97] | 5.02e-04 |
 | API math | Aggressive tone | +0.52 pp [-2.04, +3.05] | 1.05 [0.81, 1.38] | 0.697 |
 | API math | Polite tone | -0.88 pp [-3.31, +1.58] | 0.91 [0.70, 1.18] | 0.476 |
 | API math | Role framing | -2.84 pp [-4.81, -0.83] | 0.74 [0.60, 0.92] | 0.006 |
 | API math | JSON wrapper | -1.23 pp [-3.82, +1.36] | 0.87 [0.67, 1.14] | 0.325 |
-| API math | XML wrapper | -2.30 pp [-4.86, +0.11] | 0.78 [0.60, 1.02] | 0.069 |
-| Local code | Aggressive tone | -0.07 pp [-0.96, +0.88] | 0.98 [0.80, 1.20] | 0.858 |
+| API math | XML wrapper | -2.30 pp [-4.84, +0.11] | 0.78 [0.60, 1.02] | 0.069 |
+| Local code | Aggressive tone | -0.07 pp [-0.98, +0.88] | 0.98 [0.80, 1.20] | 0.858 |
 | Local code | Polite tone | -0.53 pp [-1.42, +0.39] | 0.89 [0.72, 1.09] | 0.265 |
 | Local code | Role framing | -0.98 pp [-1.70, -0.21] | 0.81 [0.68, 0.96] | 0.013 |
-| Local code | JSON wrapper | +0.07 pp [-0.83, +1.06] | 1.01 [0.83, 1.24] | 0.900 |
+| Local code | JSON wrapper | +0.07 pp [-0.82, +1.05] | 1.01 [0.83, 1.24] | 0.900 |
 | Local code | XML wrapper | +0.66 pp [-0.27, +1.62] | 1.15 [0.94, 1.41] | 0.164 |
-| Local math | Aggressive tone | +0.89 pp [-0.45, +2.27] | 1.11 [0.95, 1.29] | 0.198 |
-| Local math | Polite tone | +1.58 pp [+0.24, +2.96] | 1.20 [1.03, 1.40] | 0.019 |
+| Local math | Aggressive tone | +0.88 pp [-0.44, +2.24] | 1.11 [0.95, 1.29] | 0.198 |
+| Local math | Polite tone | +1.57 pp [+0.23, +2.94] | 1.20 [1.03, 1.40] | 0.019 |
 | Local math | Role framing | +2.12 pp [+1.04, +3.24] | 1.28 [1.13, 1.45] | 1.18e-04 |
-| Local math | JSON wrapper | -4.08 pp [-5.36, -2.74] | 0.62 [0.52, 0.72] | 3.55e-09 |
-| Local math | XML wrapper | -2.15 pp [-3.44, -0.85] | 0.78 [0.66, 0.91] | 0.001 |
+| Local math | JSON wrapper | -4.15 pp [-5.44, -2.79] | 0.62 [0.52, 0.72] | 3.55e-09 |
+| Local math | XML wrapper | -2.22 pp [-3.54, -0.87] | 0.78 [0.66, 0.91] | 0.001 |
 
 ## RQ3 — Behavioral effect sizes
 
@@ -75,11 +75,11 @@ variation there, versus
 |---|---|---|---|---|
 | Local code | Polite tone | log_completion_tokens | +12.40% | 8.60e-21 |
 | Local code | Polite tone | log_duration | +10.76% | 4.66e-22 |
-| Local code | Polite tone | result_only | -7.05 pp | 1.32e-43 |
+| Local code | Polite tone | result_only | -6.99 pp | 1.32e-43 |
 | Local code | JSON wrapper | log_completion_tokens | -3.46% | 0.009 |
 | Local code | XML wrapper | log_completion_tokens | -4.10% | 0.002 |
-| Local code | JSON wrapper | result_only | +4.30 pp | 4.10e-17 |
-| Local code | XML wrapper | result_only | +6.98 pp | 6.35e-41 |
+| Local code | JSON wrapper | result_only | +4.48 pp | 4.10e-17 |
+| Local code | XML wrapper | result_only | +7.18 pp | 6.34e-41 |
 | Local math | JSON wrapper | log_completion_tokens | -19.80% | 1.32e-14 |
 | Local math | JSON wrapper | log_duration | -11.16% | 3.59e-14 |
 
@@ -94,16 +94,16 @@ magnitudes are not an artifact of the mixed-model specification.
 |---|---|---|---|---|---|
 | Local code | Polite tone | log_completion_tokens | +12.40% | +12.40% | +0.00% |
 | Local code | Polite tone | log_duration | +10.76% | +10.76% | +0.00% |
-| Local code | Polite tone | result_only | -7.05 pp | -7.00 pp | -0.05 pp |
+| Local code | Polite tone | result_only | -6.99 pp | -7.00 pp | +0.01 pp |
 | Local code | JSON wrapper | log_completion_tokens | -3.46% | -3.46% | -0.00% |
 | Local code | XML wrapper | log_completion_tokens | -4.10% | -4.10% | +0.00% |
-| Local code | JSON wrapper | result_only | +4.30 pp | +4.61 pp | -0.32 pp |
-| Local code | XML wrapper | result_only | +6.98 pp | +7.33 pp | -0.35 pp |
+| Local code | JSON wrapper | result_only | +4.48 pp | +4.61 pp | -0.13 pp |
+| Local code | XML wrapper | result_only | +7.18 pp | +7.33 pp | -0.15 pp |
 | Local math | JSON wrapper | log_completion_tokens | -19.80% | -19.80% | -0.00% |
 | Local math | JSON wrapper | log_duration | -11.16% | -11.16% | -0.00% |
 
 Maximum absolute discrepancy: 0.00% for log-token/duration
-outcomes and 0.35 pp for compliance.
+outcomes and 0.15 pp for compliance.
 
 The behavior table has no interval columns in either generated CSV; the
 interval-bearing inference for these outcomes is in `mixed_effects_behavior.csv`

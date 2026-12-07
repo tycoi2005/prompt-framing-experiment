@@ -1,0 +1,8 @@
+# Statistical analysis pipeline (10Paperv3/scripts, 02ScalingPhrase/results_analysis/scripts).
+# Versions used to regenerate and verify the R1 results with Python 3.11.10.
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.15.2
+statsmodels==0.14.4
+patsy==1.0.1
+matplotlib==3.7.2

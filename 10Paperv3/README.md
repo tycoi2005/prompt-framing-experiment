@@ -14,6 +14,8 @@ python3 run_clustered_lpm_analysis.py         # clustered-LPM robustness check
 python3 apply_multiple_comparison_correction.py  # Benjamini-Hochberg audit
 python3 run_mixed_effects_analysis.py         # main inferential models + dominant-model
                                               # sensitivity + Nemotron task summary
+python3 run_compliance_sensitivity.py         # strict-extractor compliance audit +
+                                              # local-code RQ4 sensitivity check
 python3 run_interaction_analysis.py           # two-way prompt-factor interactions +
                                               # factor-by-model omnibus Wald tests
 python3 characterize_task_datasets.py         # quantitative characterization of the
@@ -31,7 +33,9 @@ python3 run_single_run_noise.py               # single-run Bernoulli noise floor
 python3 run_pipeline_replay.py                # offline end-to-end replay: strict
                                               # parser + reformat-retry policy
 python3 make_figures.py                       # manuscript figures, including the
-                                              # labelled, 95%-CI behaviour panels
+                                              # labelled, 95%-CI behaviour panels;
+                                              # Figure 2(b) via plot_behavior_effects_compliance.py
+python3 verify_reference_outputs.py           # compare with analysis/reference/ (R1)
 ```
 
 Outputs land in `analysis/`:
@@ -40,11 +44,22 @@ Outputs land in `analysis/`:
 - `local_model_specific_bh.csv` — 60 local model-specific contrasts with BH q-values
 - `mixed_effects_pass.csv` — main inferential results: logistic mixed-effects model
   (tone/role/format + model fixed effects, base-task random intercept, variational
-  Bayes), per stratum, with odds ratios and AME in percentage points
+  Bayes), per stratum, with odds ratios and AME in percentage points (tone and
+  wrapper AMEs are contrasts against neutral tone / plaintext input, with the other
+  non-reference indicator set to zero)
 - `mixed_effects_behavior.csv` — linear mixed models for log tokens/duration and
   logistic mixed model for result-only compliance, with point estimates, `std_err`,
   and 95% interval bounds (`ci_lo`, `ci_hi`) in the reported units; this is the
   source for the labelled, interval-bearing behavior figures (`figures/behavior_effects_*.png`)
+- `compliance_ame_corrected.csv` — compliance AMEs per stratum under the original
+  and the strict-extractor definition (`corrected_*` columns are reported; `old_*`
+  columns reproduce the superseded coding for audit only); source of Figure 2(b)
+- `compliance_strict_rates.csv` — compliance rates under both definitions and the
+  number of reclassified responses
+- `rq4_attenuation_recalculated.csv` — local-code RQ4 behavioral adjustment (total,
+  compliance-only and all-three controls) under both compliance definitions
+- `reference/` — independently regenerated R1 reference outputs used by
+  `verify_reference_outputs.py`
 - `dominant_model_sensitivity.csv` — every prompt contrast re-estimated with and
   without the dominant model (Nemotron local, DeepSeek V4 Flash API), LPM and mixed
 - `nemotron_task_solve_summary.csv` — per-task solve pattern across the 18 prompt

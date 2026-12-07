@@ -13,8 +13,12 @@ Reported per term:
     - log-odds coefficient, posterior SD, z, p
     - odds ratio with 95% interval
     - average marginal effect (AME) in percentage points with 95% interval,
-      computed over the observed covariate distribution at the mean random
-      effect (random intercept = 0), intervals from posterior draws
+      averaged over the observed covariate distribution and over the
+      estimated base-task random-intercept distribution; intervals from
+      posterior draws. For the three-level tone and format factors the other
+      non-reference indicator is set to zero in both the target and the
+      reference design, so each AME is the contrast against the reference
+      level (neutral tone, plaintext input)
 
 Behavioral outcomes:
     - log completion tokens, log duration: linear mixed models (same structure)
@@ -43,6 +47,7 @@ from scipy.special import expit
 from statsmodels.genmod.bayes_mixed_glm import BinomialBayesMixedGLM
 
 from recompute_manuscript_tables import (
+    AUDIT_DIR,
     MODEL_LABELS,
     PROMPT_TERMS,
     TERM_LABELS,
@@ -55,7 +60,7 @@ OUT_PASS = OUT_DIR / "mixed_effects_pass.csv"
 OUT_BEHAVIOR = OUT_DIR / "mixed_effects_behavior.csv"
 OUT_DOMINANT = OUT_DIR / "dominant_model_sensitivity.csv"
 OUT_NEMOTRON = OUT_DIR / "nemotron_task_solve_summary.csv"
-OUT_AUDIT = ROOT / "mixed_effects_audit.md"
+OUT_AUDIT = AUDIT_DIR / "mixed_effects_audit.md"
 
 FE_FORMULA = (
     "passed ~ tone_aggressive + tone_polite + role_vs_no_role "
@@ -68,6 +73,14 @@ N_DRAWS = 4000
 # identical draws no matter when it is computed (pass table vs dominant-model
 # sensitivity table).
 BASE_SEED = 42
+# Mutually exclusive non-reference levels of the three-level tone and format
+# factors: an AME for one level holds the other level's indicator at zero.
+SIBLING_TERMS = {
+    "tone_aggressive": "tone_polite",
+    "tone_polite": "tone_aggressive",
+    "format_json": "format_xml",
+    "format_xml": "format_json",
+}
 
 STRATUM_LABELS = {
     ("api", "code"): "API Python",
@@ -86,6 +99,8 @@ def fit_logit_mixed(df: pd.DataFrame) -> tuple[BinomialBayesMixedGLM, object]:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         model = BinomialBayesMixedGLM.from_formula(FE_FORMULA, VC_FORMULA, df)
+        # fit_vb draws its initialization from the global NumPy RNG.
+        np.random.seed(BASE_SEED)
         result = model.fit_vb(verbose=False)
     return model, result
 
@@ -115,6 +130,10 @@ def ame_for_term(
     x1, x0 = x.copy(), x.copy()
     x1[:, col] = 1.0
     x0[:, col] = 0.0
+    if term in SIBLING_TERMS:
+        sibling_col = exog_names.index(SIBLING_TERMS[term])
+        x1[:, sibling_col] = 0.0
+        x0[:, sibling_col] = 0.0
 
     fe_mean = np.asarray(result.fe_mean, dtype=float)
     cov = fe_covariance(result, len(fe_mean))
@@ -382,8 +401,11 @@ def write_audit(pass_rows, behavior_rows, dominant_rows, nemotron_summary) -> No
         "per base task with one shared variance (BinomialBayesMixedGLM, variational",
         "Bayes), fitted per stratum. AME = average marginal effect in percentage",
         "points, averaged over the observed covariates and the estimated task",
-        "random-intercept distribution; intervals from posterior draws. LPM",
-        "contrasts remain as interpretability layer.",
+        "random-intercept distribution; intervals from posterior draws. Tone and",
+        "wrapper AMEs contrast each level with the reference level (neutral tone,",
+        "plaintext input): the other non-reference indicator is set to zero in",
+        "both designs. Fit initialization seed 42; 4,000 posterior draws per term.",
+        "LPM contrasts remain as interpretability layer.",
         "",
         "## Pass/fail: logistic mixed-effects results",
         "",

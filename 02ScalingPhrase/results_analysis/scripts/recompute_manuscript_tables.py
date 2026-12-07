@@ -12,8 +12,15 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECT_ROOT = ROOT.parent
-RESULTS = PROJECT_ROOT / "02ScalingPhrase" / "results_analysis"
+if (ROOT / "prompt_framing_experiment_results.jsonl").exists():
+    # Running inside the mirrored 02ScalingPhrase/results_analysis/scripts
+    RESULTS = ROOT
+    AUDIT_DIR = ROOT / "audits"
+else:
+    # Running inside 10Paperv3/scripts
+    RESULTS = ROOT.parent / "02ScalingPhrase" / "results_analysis"
+    AUDIT_DIR = ROOT
+PROJECT_ROOT = RESULTS.parents[1]
 SOURCE_JSONL = RESULTS / "prompt_framing_experiment_results.jsonl"
 CODE_TEMPLATE = RESULTS / "prompt_templates" / "prompt_matrix_prompt_template.09.csv"
 MATH_TEMPLATE = RESULTS / "prompt_templates" / "prompt_matrix_prompt_template.09.math.csv"

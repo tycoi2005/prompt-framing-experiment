@@ -6,6 +6,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
+from plot_behavior_effects_compliance import save_behavior_effects_compliance
+
 
 ROOT = Path(__file__).resolve().parents[1]
 ANALYSIS = ROOT / "analysis"
@@ -124,7 +126,6 @@ def save_model_performance() -> None:
 BEHAVIOR_OUTCOME = {
     "log(tokens)": "log_completion_tokens",
     "log(duration)": "log_duration",
-    "result_only": "result_only",
 }
 
 
@@ -192,7 +193,11 @@ def _behavior_bars(fig, axes, metric_order, metric_labels, colors, xlabel, xlim)
 
 
 def save_behavior_effects_tokens_duration() -> None:
-    """Figure 3a: token and duration effects, both in percent."""
+    """Figure 2(a): token and duration effects, both in percent.
+
+    Figure 2(b) (compliance) is drawn by plot_behavior_effects_compliance.py
+    from the corrected compliance AMEs.
+    """
     fig, axes = plt.subplots(2, 1, figsize=(6.4, 5.6), sharex=True)
     _behavior_bars(
         fig,
@@ -204,22 +209,6 @@ def save_behavior_effects_tokens_duration() -> None:
         (-28, 19),
     )
     fig.savefig(FIGURES / "behavior_effects_tokens_duration.png", dpi=300, bbox_inches="tight")
-    plt.close(fig)
-
-
-def save_behavior_effects_compliance() -> None:
-    """Figure 3b: result-only compliance effects, in percentage points."""
-    fig, axes = plt.subplots(2, 1, figsize=(6.4, 4.4), sharex=True)
-    _behavior_bars(
-        fig,
-        axes,
-        ["result_only"],
-        {"result_only": "Result-only effect (pp)"},
-        {"Result-only effect (pp)": "#7a4f9f"},
-        "Effect on result-only compliance, percentage points",
-        (-10.5, 10.5),
-    )
-    fig.savefig(FIGURES / "behavior_effects_compliance.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 
