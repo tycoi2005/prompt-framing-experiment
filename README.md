@@ -13,10 +13,10 @@ The first revision changes only the analysis of the existing experimental data. 
 
 ## Directory Structure
 
-* `01PilotPhrase/`: Contains the pilot study phase, including prompt generation scripts (`generate_prompt_matrix.py`) and initial MBPP evaluations (`evaluate_mbpp.py`).
+* `01PilotPhrase/`: Contains the pilot study phase, including prompt generation scripts (`generate_prompt_matrix.py`) and initial MBPP evaluations (`evaluate_mbpp.py`). `checkpoints/` holds the pilot runs and notebook that selected the 50 local Python tasks and assigned their difficulty tiers.
 * `02ScalingPhrase/`: The core scaling experiments containing:
   * `apimodel/`: Scripts and prompt-matrix runners for evaluating hosted cloud API models (`gemini-flash`, `deepseek-v4-flash`).
-  * `localmodel/`: Jupyter notebooks and evaluation runners for local Ollama models (`qwen2.5-7b`, `llama3.1-8b`, `gemma2-9b`, `deepseek-coder-6.7b`, `mistral-7b-instruct`, `nemotron-3-nano-4b`).
+  * `localmodel/`: Jupyter notebooks and evaluation runners for local Ollama models (`qwen2.5-7b`, `llama3.1-8b`, `gemma2-9b`, `deepseek-coder-6.7b`, `mistral-7b-instruct`, `nemotron-3-nano-4b`). `calibration_math/` and `run_vietjack_math_ollama_cloud.py` hold the calibration runs that selected the 50 local math tasks and assigned their difficulty tiers.
   * `results_analysis/`: Consolidated 14,400-run JSONL dataset (`prompt_framing_experiment_results.jsonl`), statistical scripts, audit reports, and analysis notebooks.
 * `10Paperv3/`: The revised (R1) manuscript (`LLM_Prompt_Framing_R1.pdf`), the reproducible statistical analysis pipeline (`scripts/`), generated CSV tables (`analysis/`), audit reports, and figures (`figures/`).
 * `14ImprovePhrase/`: Major-revision empirical validation and audit package:
